@@ -1,0 +1,70 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ruleta promocional DadosBet">
+    <title>Ruleta DadosBet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page">
+        <section id="registerScreen" class="screen">
+            <div class="logo">DADOS<span>BET</span></div>
+            <div class="card">
+                <div class="badge">🎁 PROMOCIÓN ESPECIAL</div>
+                <h1>¡Girá la ruleta!</h1>
+                <p class="subtitle">Completá tus datos y descubrí qué premio te toca.</p>
+                <form id="participationForm">
+                    <div class="input-group">
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" type="text" placeholder="Ingresá tu nombre" autocomplete="name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" placeholder="Ingresá tu email" autocomplete="email" required>
+                    </div>
+                    <label class="checkbox">
+                        <input id="mayor18" type="checkbox" required>
+                        <span>Confirmo que soy mayor de 18 años.</span>
+                    </label>
+                    <button id="startButton" type="submit">GIRAR LA RULETA</button>
+                    <div id="errorMessage" class="error"></div>
+                </form>
+                <div class="terms">🔞 Promoción exclusiva para mayores de 18 años.<br><br>Al participar aceptás los términos y condiciones de la promoción.</div>
+            </div>
+        </section>
+
+        <section id="wheelScreen" class="screen hidden">
+            <div class="logo">DADOS<span>BET</span></div>
+            <h2>¡Mucha suerte!</h2>
+            <div class="wheel-wrapper">
+                <div class="pointer">▼</div>
+                <canvas id="wheelCanvas" width="700" height="700"></canvas>
+                <div class="wheel-center">DADOS<br>BET</div>
+           
+        </section>
+
+        <section id="resultScreen" class="screen hidden">
+            <div class="logo">DADOS<span>BET</span></div>
+            <div class="result-card">
+                <div class="result-icon">🎉</div>
+                <div class="result-small">¡FELICITACIONES!</div>
+                <h1 id="resultTitle">-</h1>
+                <p id="resultDescription" class="result-description">-</p>
+                <div class="activation">
+                    <h3>¿Querés activar tu premio?</h3>
+                    <p>Elegí uno de nuestros canales de atención:</p>
+                    <div class="buttons">
+                        <a id="whatsappButton" class="whatsapp" target="_blank" rel="noopener"><span>🟢</span>WhatsApp</a>
+                        <a href="https://t.me/Dadosbet1" class="telegram" target="_blank" rel="noopener"><span>🔵</span>Telegram</a>
+                    </div>
+                </div>
+                <div class="terms">Premio sujeto a las condiciones particulares de activación.</div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

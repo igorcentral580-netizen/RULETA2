@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>DadosBet - Panel Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="admin.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         LOGIN
+    ====================================================== -->
+
+    <section
+        id="loginScreen"
+        class="login-screen"
+    >
+
+        <div class="login-card">
+
+            <div class="logo">
+                DADOS<span>BET</span>
+            </div>
+
+
+            <div class="admin-label">
+                PANEL ADMINISTRATIVO
+            </div>
+
+
+            <h1>
+                Iniciar sesión
+            </h1>
+
+
+            <p>
+                Acceso exclusivo para administradores.
+            </p>
+
+
+            <form
+                id="loginForm"
+            >
+
+                <input
+                    id="adminUser"
+                    type="text"
+                    placeholder="Usuario"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <input
+                    id="adminPassword"
+                    type="password"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                >
+                    INGRESAR
+                </button>
+
+
+                <div
+                    id="loginError"
+                    class="error"
+                ></div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ADMIN
+    ====================================================== -->
+
+    <section
+        id="adminScreen"
+        class="admin-screen hidden"
+    >
+
+        <header class="topbar">
+
+            <div class="top-logo">
+                DADOS<span>BET</span>
+            </div>
+
+
+            <div class="top-actions">
+
+                <span
+                    id="adminUsername"
+                ></span>
+
+
+                <button
+                    id="refreshButton"
+                    class="small-button"
+                >
+                    ↻ Actualizar
+                </button>
+
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    Salir
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <main class="dashboard">
+
+            <div class="page-title">
+
+                <div>
+
+                    <span>
+                        DADOSBET
+                    </span>
+
+                    <h1>
+                        Panel Administrativo
+                    </h1>
+
+                </div>
+
+
+                <div
+                    id="lastUpdate"
+                    class="last-update"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 STATS
+            ================================================== -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        👥
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Participantes
+                        </small>
+
+                        <strong
+                            id="totalParticipantes"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🎁
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Premios entregados
+                        </small>
+
+                        <strong
+                            id="totalPremios"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🏆
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Último premio
+                        </small>
+
+                        <strong
+                            id="ultimoPremio"
+                        >
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        🕐
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Última participación
+                        </small>
+
+                        <strong
+                            id="ultimaFecha"
+                        >
+                            -
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PRÊMIOS
+            ================================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Premios
+                        </h2>
+
+                        <p>
+                            Controlá las probabilidades
+                            de la ruleta.
+                        </p>
+
+                    </div>
+
+                    <div
+                        id="probabilityTotal"
+                        class="probability-total"
+                    >
+                        Total: 0%
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="premiosContainer"
+                    class="prizes-grid"
+                >
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PARTICIPANTES
+            ================================================== -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Participantes
+                        </h2>
+
+                        <p>
+                            Últimas participaciones
+                            registradas.
+                        </p>
+
+                    </div>
+
+
+                    <div class="search-box">
+
+                        <input
+                            id="searchInput"
+                            type="search"
+                            placeholder="Buscar nombre, email o premio..."
+                        >
+
+                        <button
+                            id="searchButton"
+                        >
+                            Buscar
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Nombre
+                                </th>
+
+                                <th>
+                                    Email
+                                </th>
+
+                                <th>
+                                    Premio
+                                </th>
+
+                                <th>
+                                    IP
+                                </th>
+
+                                <th>
+                                    Dispositivo
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="participantsTable"
+                        >
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div
+                    id="tableMessage"
+                    class="table-message"
+                >
+                    Cargando...
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 TERMOS
+            ================================================== -->
+
+            <section class="admin-footer">
+
+                <strong>
+                    DadosBet - Panel Administrativo
+                </strong>
+
+                <span>
+                    Acceso protegido.
+                </span>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+    <script src="admin.js"></script>
+
+</body>
+
+</html>
